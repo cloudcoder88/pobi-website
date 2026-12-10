@@ -1,1 +1,88 @@
-<p>registration works!</p>
+
+
+
+<!-- Outer wrapper that centers the card on the full screen -->
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2>Create Account</h2>
+    <p class="subtitle">Sign up to get started</p>
+
+    <!-- Reactive Form bound to registerForm -->
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+      
+      <!-- Full Name Field -->
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input
+          id="fullName"
+          type="text"
+          formControlName="fullName"
+          placeholder="John Doe"
+        />
+        @if (registerForm.get('fullName')?.touched && registerForm.get('fullName')?.invalid) {
+          <small class="error">Full name must be at least 2 characters</small>
+        }
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+        />
+        @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+          <small class="error">Enter a valid email address</small>
+        }
+      </div>
+
+      <!-- Username Field -->
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="johndoe_99"
+        />
+        @if (registerForm.get('username')?.touched && registerForm.get('username')?.invalid) {
+          <small class="error">
+            Username must be at least 3 characters (letters, numbers, or underscores only)
+          </small>
+        }
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+        />
+        @if (registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+          <small class="error">Password must be at least 6 characters</small>
+        }
+      </div>
+
+      <!-- Backend / Auth Error Message -->
+      @if (errorMessage) {
+        <p class="error-box">{{ errorMessage }}</p>
+      }
+
+      <!-- Submit Button -->
+      <button type="submit" [disabled]="registerForm.invalid || isLoading">
+        {{ isLoading ? 'Creating account...' : 'Sign Up' }}
+      </button>
+
+      <!-- Link to Login Page -->
+      <p class="switch-auth">
+        Already have an account? <a routerLink="/login">Login</a>
+      </p>
+    </form>
+  </div>
+</div>
+

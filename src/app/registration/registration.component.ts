@@ -1,11 +1,56 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-registration',
-  imports: [],
+  standalone: true,
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './registration.component.html',
-  styleUrl: './registration.component.css'
+  styleUrl: './registration.component.css',
 })
 export class RegistrationComponent {
+  // Inject Angular services using the modern inject() function
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
 
+  isLoading = false;
+  errorMessage = '';
+
+  // Initialize the registration form with Full Name, Email, Username, and Password
+  registerForm = this.fb.group({
+    fullName: ['', [Validators.required, Validators.minLength(2)]],
+    email: ['', [Validators.required, Validators.email]],
+    username: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(3),
+        // Optional: only allow letters, numbers, and underscores
+        Validators.pattern('^[a-zA-Z0-9_]+$'),
+      ],
+    ],
+    password: ['', [Validators.required, Validators.minLength(6)]],
+  });
+
+  // Handle form submission
+  onRegister(): void {
+    // Trigger validation messages if the user submits an incomplete form
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
+
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    // Simulate an API registration request (Replace with your AuthService call)
+    setTimeout(() => {
+      console.log('Registration Payload:', this.registerForm.value);
+      this.isLoading = false;
+
+      // Navigate to the login page after successful registration
+      this.router.navigate(['/login']);
+    }, 1000);
+  }
 }

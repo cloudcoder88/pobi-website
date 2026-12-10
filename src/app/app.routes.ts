@@ -6,6 +6,7 @@ import { ContactComponent } from './contact/contact.component';
 import { ReviewsComponent } from './reviews/reviews.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { LoginComponent } from './login/login.component';
+import { RegistrationComponent } from './registration/registration.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },          // Home
@@ -15,5 +16,6 @@ export const routes: Routes = [
   { path: 'reviews', component: ReviewsComponent },
   { path: 'checkout', component: CheckoutComponent },
   { path: 'login', component: LoginComponent },  // i added this line to include the login route
+  {path:  'registration',component:RegistrationComponent},// i added registration to path
   { path: '**', redirectTo: '' } // fallback
 ];
