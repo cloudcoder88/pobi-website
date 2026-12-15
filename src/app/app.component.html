@@ -1,17 +1,32 @@
-<p-sidebar [(visible)]="sidebarVisible" [modal]="true" [baseZIndex]="10000" position="left">
+<p-sidebar
+  [(visible)]="sidebarVisible"
+  [modal]="true"
+  [baseZIndex]="10000"
+  position="left"
+>
   <ul class="sidebar-links">
-    <li><a routerLink="/" (click)="sidebarVisible=false">Home</a></li>
-    <li><a routerLink="/products" (click)="sidebarVisible=false">Products</a></li>
-    <li><a routerLink="/about" (click) = "sidebarVisible=false">About</a></li>
-    <li><a routerLink="/contact" (click)="sidebarVisible=false">Contact</a></li>
-    <li><a routerLink="/reviews" (click)="sidebarVisible=false">Reviews</a></li>
-    <li><a routerLink="/checkout" (click)="sidebarVisible=false">Checkout</a></li>
-    <li><a routerLink="/login" (click)="sidebarVisible=false">Login</a></li>
-    <li><a routerLink="/registration"(click)="sidebarVisible=false">registration</a></li>
-    
+    <li><a routerLink="/" (click)="sidebarVisible = false">Home</a></li>
+    <li>
+      <a routerLink="/products" (click)="sidebarVisible = false">Products</a>
+    </li>
+    <li><a routerLink="/about" (click)="sidebarVisible = false">About</a></li>
+    <li>
+      <a routerLink="/contact" (click)="sidebarVisible = false">Contact</a>
+    </li>
+    <li>
+      <a routerLink="/reviews" (click)="sidebarVisible = false">Reviews</a>
+    </li>
+    <li>
+      <a routerLink="/checkout" (click)="sidebarVisible = false">Checkout</a>
+    </li>
+    <li><a routerLink="/login" (click)="sidebarVisible = false">Login</a></li>
+    <li>
+      <a routerLink="/registration" (click)="sidebarVisible = false"
+        >registration</a
+      >
+    </li>
   </ul>
 </p-sidebar>
-
 
 <!-- Navbar -->
 <mat-toolbar color="primary" class="toolbar">
