@@ -1,6 +1,7 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 import { RatingModule } from 'primeng/rating';
 import { PaginatorModule } from 'primeng/paginator';
 import { MatCardModule } from '@angular/material/card';
@@ -207,8 +208,21 @@ export class ProductsComponent {
     public CartService: CartService,
     private dialog: MatDialog,
     private router: Router,
+    private http: HttpClient
   ) {
     this.setRowsBasedOnScreen();
+  }
+
+  // When page loads, fetch products from Node backend
+  ngOnInit() {
+    this.http.get<any[]>('http://localhost:5000/api/products').subscribe({
+      next: (data) => {
+        this.products = data;
+      },
+      error: (err) => {
+        console.error('Failed to load products', err);
+      }
+    });
   }
 
   /** Adjust how many products show per page */
@@ -248,7 +262,7 @@ export class ProductsComponent {
   openDialog(product: any) {
     this.dialog.open(ProductDialogComponent, {
       width: '400px',
-      data: product,
+      data: product
     });
   }
 }
