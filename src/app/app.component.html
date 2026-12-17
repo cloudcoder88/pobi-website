@@ -1,24 +1,82 @@
-<p-sidebar [(visible)]="sidebarVisible" [modal]="true" [baseZIndex]="10000" position="left" styleClass="pobi-sidebar">
+<p-sidebar
+  [(visible)]="sidebarVisible"
+  [modal]="true"
+  [baseZIndex]="10000"
+  position="left"
+  styleClass="pobi-sidebar"
+>
   <div class="sidebar-head">
     <span class="logo">POBI</span>
     <span class="logo-sub">Skincare</span>
   </div>
   <ul class="sidebar-links">
-    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="sidebarVisible=false"><mat-icon>home</mat-icon>Home</a></li>
-    <li><a routerLink="/products" routerLinkActive="active" (click)="sidebarVisible=false"><mat-icon>shopping_bag</mat-icon>Products</a></li>
-    <li><a routerLink="/about" routerLinkActive="active" (click)="sidebarVisible=false"><mat-icon>info</mat-icon>About</a></li>
-    <li><a routerLink="/reviews" routerLinkActive="active" (click)="sidebarVisible=false"><mat-icon>star</mat-icon>Reviews</a></li>
-    <li><a routerLink="/contact" routerLinkActive="active" (click)="sidebarVisible=false"><mat-icon>mail</mat-icon>Contact</a></li>
-    <li><a routerLink="/checkout" routerLinkActive="active" (click)="sidebarVisible=false"><mat-icon>shopping_cart</mat-icon>Checkout</a></li>
+    <li>
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="sidebarVisible = false"
+        ><mat-icon>home</mat-icon>Home</a
+      >
+    </li>
+    <li>
+      <a
+        routerLink="/products"
+        routerLinkActive="active"
+        (click)="sidebarVisible = false"
+        ><mat-icon>shopping_bag</mat-icon>Products</a
+      >
+    </li>
+    <li>
+      <a
+        routerLink="/about"
+        routerLinkActive="active"
+        (click)="sidebarVisible = false"
+        ><mat-icon>info</mat-icon>About</a
+      >
+    </li>
+    <li>
+      <a
+        routerLink="/reviews"
+        routerLinkActive="active"
+        (click)="sidebarVisible = false"
+        ><mat-icon>star</mat-icon>Reviews</a
+      >
+    </li>
+    <li>
+      <a
+        routerLink="/contact"
+        routerLinkActive="active"
+        (click)="sidebarVisible = false"
+        ><mat-icon>mail</mat-icon>Contact</a
+      >
+    </li>
+    <li>
+      <a
+        routerLink="/checkout"
+        routerLinkActive="active"
+        (click)="sidebarVisible = false"
+        ><mat-icon>shopping_cart</mat-icon>Checkout</a
+      >
+    </li>
   </ul>
   <div class="sidebar-auth">
-    <a routerLink="/login" (click)="sidebarVisible=false" class="btn-outline"><mat-icon>person</mat-icon>Login</a>
-    <a routerLink="/registration" (click)="sidebarVisible=false" class="btn-black">Create account</a>
+    <a routerLink="/login" (click)="sidebarVisible = false" class="btn-outline"
+      ><mat-icon>person</mat-icon>Login</a
+    >
+    <a
+      routerLink="/registration"
+      (click)="sidebarVisible = false"
+      class="btn-black"
+      >Create account</a
+    >
   </div>
 </p-sidebar>
 
 <header class="toolbar">
-  <button mat-icon-button (click)="sidebarVisible=true" aria-label="Menu"><mat-icon>menu</mat-icon></button>
+  <button mat-icon-button (click)="sidebarVisible = true" aria-label="Menu">
+    <mat-icon>menu</mat-icon>
+  </button>
   <a routerLink="/" class="logo">POBI<span>Skincare</span></a>
   <nav class="desktop-nav">
     <a routerLink="/">Home</a>
@@ -28,9 +86,15 @@
     <a routerLink="/contact">Contact</a>
   </nav>
   <div class="toolbar-actions">
-    <button mat-icon-button aria-label="Search"><mat-icon>search</mat-icon></button>
-    <a mat-icon-button routerLink="/login" aria-label="Account"><mat-icon>person_outline</mat-icon></a>
-    <a mat-icon-button routerLink="/checkout" aria-label="Cart"><mat-icon>shopping_bag</mat-icon></a>
+    <button mat-icon-button aria-label="Search">
+      <mat-icon>search</mat-icon>
+    </button>
+    <a mat-icon-button routerLink="/login" aria-label="Account"
+      ><mat-icon>person_outline</mat-icon></a
+    >
+    <a mat-icon-button routerLink="/checkout" aria-label="Cart"
+      ><mat-icon>shopping_bag</mat-icon></a
+    >
   </div>
 </header>
 
