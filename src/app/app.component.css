@@ -1,41 +1,19 @@
-/* app.component.css */
-
-/* Sidebar styling */
-.sidebar-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.sidebar-links li {
-  margin: 15px 0;
-}
-
-.sidebar-links a {
-  color: white;
-  text-decoration: none;
-  font-size: 18px;
-  display: block;
-  padding: 8px;
-  border-radius: 5px;
-  transition: background 0.3s;
-}
-
-.sidebar-links a:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-/* Toolbar stays fixed at the top */
-.toolbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000; /* keeps it above everything */
-}
-
-/* Router-outlet must NOT push hero section down */
-router-outlet {
-  display: block;
-  margin-top: 0; /* i removed the extra space that pushed hero down */
-}
+:host{display:block;background:#fafaf9;color:#111;font-family:Inter,system-ui,sans-serif}
+.toolbar{position:fixed;inset:0 0 auto 0;height:64px;background:#fff;border-bottom:1px solid #e7e5e4;display:flex;align-items:center;gap:16px;padding:0 16px;z-index:1000}
+.logo{font-weight:800;letter-spacing:.18em;color:#111;text-decoration:none;font-size:20px}
+.logo span{font-weight:400;letter-spacing:.08em;margin-left:8px;color:#57534e;font-size:14px}
+.desktop-nav{display:none;gap:28px;margin:0 auto}
+.desktop-nav a{color:#292524;text-decoration:none;font-size:14px;font-weight:500}
+.desktop-nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.toolbar-actions{margin-left:auto;display:flex;align-items:center}
+.page{padding-top:64px;min-height:100vh;background:#fafaf9}
+.sidebar-head{padding:8px 4px 20px;border-bottom:1px solid #e7e5e4;margin-bottom:16px}
+.logo-sub{display:block;color:#78716c;font-size:13px;margin-top:4px}
+.sidebar-links{list-style:none;padding:0;margin:0}
+.sidebar-links a{display:flex;align-items:center;gap:14px;color:#1c1917;text-decoration:none;font-size:16px;padding:13px 12px;border-radius:10px}
+.sidebar-links a:hover,.sidebar-links a.active{background:#f5f5f4}
+.sidebar-auth{display:grid;gap:10px;margin-top:28px}
+.btn-outline,.btn-black{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px;border-radius:999px;text-decoration:none;font-weight:600}
+.btn-outline{border:1px solid #d6d3d1;color:#111}
+.btn-black{background:#111;color:#fff}
+@media(min-width:900px){.desktop-nav{display:flex}.toolbar{padding:0 32px}}
