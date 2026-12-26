@@ -8,38 +8,50 @@
   <p class="empty" *ngIf="products.length === 0">Loading products...</p>
 
   <div class="products-grid">
-    <article class="product-card" *ngFor="let product of products | slice:first:(first+rows)" (click)="openDialog(product)">
+    <article
+      class="product-card"
+      *ngFor="let product of products | slice: first : first + rows"
+      (click)="openDialog(product)"
+    >
       <div class="img-wrap">
-        <img [src]="product.image" [alt]="product.name" loading="lazy"
-             (error)="$any($event.target).src='assets/placeholder.png'">
+        <img
+          [src]="product.image"
+          [alt]="product.name"
+          loading="lazy"
+          (error)="$any($event.target).src = 'assets/placeholder.png'"
+        />
         <span class="badge" *ngIf="product.status">{{ product.status }}</span>
       </div>
       <div class="body">
         <h3>{{ product.name }}</h3>
         <p-rating [(ngModel)]="product.rating" [readonly]="true"></p-rating>
         <div class="row">
-          <strong>₦{{ product.price | number:'1.0-0' }}</strong>
-          <button class="add" (click)="addToCart(product); $event.stopPropagation()">Add to Cart</button>
+          <strong>₦{{ product.price | number: "1.0-0" }}</strong>
+          <button
+            class="add"
+            (click)="addToCart(product); $event.stopPropagation()"
+          >
+            Add to Cart
+          </button>
         </div>
       </div>
     </article>
   </div>
 
   <div class="paginator-wrap" *ngIf="products.length > rows">
-    <p-paginator [first]="first" [rows]="rows" [totalRecords]="products.length"
-      (onPageChange)="onPageChange($event)"></p-paginator>
+    <p-paginator
+      [first]="first"
+      [rows]="rows"
+      [totalRecords]="products.length"
+      (onPageChange)="onPageChange($event)"
+    ></p-paginator>
   </div>
 </section>
 
-<button *ngIf="CartService.getCart().length > 0" class="floating-checkout" routerLink="/checkout">
+<button
+  *ngIf="CartService.getCart().length > 0"
+  class="floating-checkout"
+  routerLink="/checkout"
+>
   Go to Checkout ({{ CartService.getCart().length }})
 </button>
-
-
-<!-- paginator settings below -->
-<p-paginator
-  [rows]="rows"
-  [totalRecords]="products.length"
-  (onPageChange)="onPageChange($event)"
-  [style.margin-top.px]="20">
-</p-paginator>
