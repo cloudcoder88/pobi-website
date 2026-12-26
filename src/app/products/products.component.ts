@@ -44,21 +44,20 @@ export class ProductsComponent implements OnInit {
   }
 
   // When page loads, fetch products from Node backend
- ngOnInit() {
-  this.http.get<any[]>('http://localhost:5000/api/products').subscribe({
-    next: (data) => {
-      this.products = data.map(p => ({
-        ...p,
-        name: p.name || p.product,
-        price: Number(p.price), // "15000.00" -> 15000
-        image: p.image || p.imageUrl || 'assets/placeholder.png',
-        rating: p.rating ? Number(p.rating) : 4 // DB has no rating yet
-      }));
-    },
-    error: (err) => console.error('Failed to load products', err)
-  });
-}
-  
+  ngOnInit() {
+    this.http.get<any[]>('http://localhost:5000/api/products').subscribe({
+      next: (data) => {
+        this.products = data.map((p) => ({
+          ...p,
+          name: p.name || p.product,
+          price: Number(p.price), // "15000.00" -> 15000
+          image: p.image || p.imageUrl || 'assets/placeholder.png',
+          rating: p.rating ? Number(p.rating) : 4, // DB has no rating yet
+        }));
+      },
+      error: (err) => console.error('Failed to load products', err),
+    });
+  }
 
   /** Adjust how many products show per page */
   @HostListener('window:resize', [])
