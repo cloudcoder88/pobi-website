@@ -1,59 +1,111 @@
+// Component decorator: turns a plain class into an Angular component
 import { Component } from '@angular/core';
-import { HttpClient} from '@angular/common/http';  // it is used for making http request to the backend server
-import { FormsModule} from '@angular/forms'; // uses the ngmodel for two way data binding in the form inputs
-import { CommonModule } from '@angular/common';//uses ngif and ngfor directives in the html templates
 
+// HttpClient: Angular's tool for sending HTTP requests (GET, POST, etc.) to a backend
+import { HttpClient } from '@angular/common/http';
 
+// FormsModule: enables template-driven forms, i.e. [(ngModel)] and #f="ngForm" in the HTML
+import { FormsModule } from '@angular/forms';
+
+// CommonModule: enables structural directives like *ngIf and *ngFor in the HTML
+import { CommonModule } from '@angular/common';
 
 @Component({
+  // selector: the custom HTML tag for this component, e.g. <app-contact></app-contact>
   selector: 'app-contact',
-  standalone:true,// this tells angular that this is a standalone page,it uses its own html and css files and does not depend on any other component.
-  imports: [FormsModule,CommonModule], //always import common modules for the *ngif and *ngfor directives
+
+  // standalone: this component manages its own imports,
+  // it does not need to be declared in an NgModule (app.module.ts)
+  standalone: true,
+
+  // imports: everything this component's HTML template is allowed to use
+  imports: [FormsModule, CommonModule],
+
+  // templateUrl / styleUrls: external HTML and CSS files for this component
   templateUrl: './contact.component.html',
-  styleUrls: ['./contact.component.css']
+  styleUrls: ['./contact.component.css'],
 })
 export class ContactComponent {
-  contact={
-    fullName:'',
-    email:'',   // this is an empty form,when a user fills out the form, the values will be sent to the backend server using the http post request.
-    message:'',
-    phone:'',
-  };
+  // contact: one object holding all form fields.
+  // [(ngModel)] in the HTML binds each input to one property here,
+  // so typing in the input updates this object automatically (two-way binding).
+  // This exact object is what gets sent to the backend as JSON.
+  contact = { fullName: '', email: '', message: '', phone: '' };
 
-  isLoading:boolean=false; // shows "sending" and disables button so the user does not click the button multiple times while the form is being submitted.
-  submitted =false; // add this to tract form submission status
-  isSucess:boolean =false; 
-serverMessage ='';// these properties are used to tract server responses.
-  constructor(private http: HttpClient) {} // ask angular to make http client available to this component so we can use it to send the form data to the backend server.
-  onSubmit(contactForm:any){
-    this.submitted=true;  //accepts the form parameter and sets submitted to true
+  // isLoading: true while the request is in flight.
+  // Used to disable the button and show "Sending...",
+  // so the user cannot submit twice by double-clicking.
+  isLoading = false;
 
-    //check if form is valid before submitting it.
-    if(contactForm.invalid){
-      alert('❌ Please fill out all the required fields correctly!.');
-      return;
-    }
-    this.isLoading =true;
-    this.serverMessage ='';
-    this.isSucess =false;
-    this.http.post('https://skincare-backend-vjxv.onrender.com/contact',this.contact).subscribe({
-      next:(res) => {
-        //success -use the custom messages instead of the javascript alert  
-        this.serverMessage ='✅ Message sent successfully!';
-        this.isSucess =true;
-        this.contact = {fullName:'',email:'',phone:'',message:''};
-        this.isLoading = false;
-        this.submitted =false; //reset form submission status
-        contactForm.reset(); // this will clear the form validation states
-      },
-      error:(err) => {
-        //Error - use the custom message instead of the javascript alert
-        this.serverMessage = '❌ Something went wrong. Please try again.';
-        this.isSucess =false;
-        console.error('Error sending message:',err);
-        this.isLoading =false;
-      }
-      
-    });
+  // submitted: becomes true the first time the user clicks Send.
+  // Used to show validation errors even on fields the user never touched.
+  submitted = false;
+
+  // isSuccess: true only if the backend responded successfully.
+  // Used in HTML to colour serverMessage green or red.
+  isSuccess = false;
+
+  // serverMessage: text shown under the button after submitting.
+  // Empty string = nothing shown, because *ngIf="serverMessage" is false.
+  serverMessage = '';
+
+  // constructor + private http: dependency injection.
+  // Angular creates an HttpClient instance and hands it to us.
+  // "private" also creates this.http automatically, no extra declaration needed.
+  constructor(private http: HttpClient) {}
+
+  // onSubmit: runs when the form is submitted, see (ngSubmit)="onSubmit(f)" in HTML.
+  // contactForm is the whole form object (#f="ngForm"), passed in from the template.
+  // It knows if every field is valid: contactForm.invalid / .valid
+  onSubmit(contactForm: any) {
+    // Mark that a submit was attempted, so error messages can appear
+    this.submitted = true;
+
+    // Guard clause: if any required field is empty/invalid, stop here.
+    // No request is sent to the backend with bad data.
+    if (contactForm.invalid) return;
+
+    // Start loading state and clear any old message from a previous attempt
+    this.isLoading = true;
+    this.serverMessage = '';
+    this.isSuccess = false;
+
+    // http.post(url, body): sends this.contact as JSON to the live Render backend.
+    // NOTE: this URL is /contact, not /api/contact. Do not change it,
+    // the deployed backend expects exactly this path.
+    // .subscribe(): HTTP requests are Observables, nothing happens until you subscribe.
+    // next = success callback, error = failure callback.
+    this.http
+      .post('https://skincare-backend-vjxv.onrender.com/contact', this.contact)
+      .subscribe({
+        // next: runs when backend replies with a success status (200/201)
+        next: () => {
+          this.serverMessage = 'Message sent. We will reply to your email.';
+          this.isSuccess = true;
+
+          // Clear the form data object back to empty strings
+          this.contact = { fullName: '', email: '', phone: '', message: '' };
+
+          this.isLoading = false; // re-enable the button
+          this.submitted = false; // hide validation errors again
+
+          // resetForm(): clears the form's internal state (touched/dirty/valid).
+          // Without this, empty fields would instantly show red errors after success.
+          contactForm.resetForm();
+        },
+
+        // error: runs on network failure or backend error status (400/500/etc.)
+        error: (err) => {
+          this.serverMessage =
+            'Something went wrong. Please try again in a minute.';
+          this.isSuccess = false;
+
+          // Log the real error for debugging in browser DevTools console.
+          // The user only sees the friendly message above, never raw errors.
+          console.error('Error sending message:', err);
+
+          this.isLoading = false; // re-enable button so user can retry
+        },
+      });
   }
 }

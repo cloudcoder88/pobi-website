@@ -1,100 +1,142 @@
-<section class="contact-section">
-  <div class="contact-container">
-    <h2 class="contact-title">Contact Us</h2>
+<!-- support: two-column layout, intro left / form card right. Styled in CSS. -->
+<section class="support">
+  <!-- LEFT COLUMN: static text, no Angular logic here -->
+  <div class="intro">
+    <p class="eyebrow">SUPPORT</p>
+    <h1>Ask POBI<br />before you buy.</h1>
+    <p class="lead">
+      Not sure which serum fits your skin? Order issue? Want to leave a review?
+      Send it here, a real person reads it.
+    </p>
 
-    <form class="contact-form" (ngSubmit)="onSubmit(f)" #f="ngForm">
-      <!-- Full Name -->
-      <div class="form-group">
-        <label for="name">Full Name *</label>
+    <div class="points">
+      <p>
+        <strong>Product advice</strong
+        ><span>Tell us your skin type and what you use now.</span>
+      </p>
+      <p>
+        <strong>Order help</strong
+        ><span>Include your name and phone number used at checkout.</span>
+      </p>
+      <p>
+        <strong>Reviews</strong
+        ><span>Tell us the product and honestly how it went.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN: the actual form -->
+  <div class="card">
+    <h2>Send a message</h2>
+
+    <!-- (ngSubmit)="onSubmit(f)": when form submits, call onSubmit() in TS.
+         #f="ngForm": template reference variable. "f" is this whole form object,
+         we pass it to onSubmit so TS can check f.invalid and call f.resetForm().
+         novalidate: turns OFF browser's built-in validation popups,
+         because Angular is handling validation itself. -->
+    <form (ngSubmit)="onSubmit(f)" #f="ngForm" novalidate>
+      <label
+        >Full Name *
+        <!-- name="fullName": REQUIRED for ngModel inside a form,
+             Angular uses it to register this field in the form object.
+             [(ngModel)]="contact.fullName": two-way binding.
+               [ ] = TS -> HTML (show value), ( ) = HTML -> TS (typing updates TS).
+             #fullName="ngModel": reference to THIS field's state:
+               fullName.invalid / .touched / .dirty
+             required: validation rule, field cannot be empty.
+             [class.error]="...": adds CSS class "error" (red border) only when
+               field is invalid AND (user touched it OR form was submitted).
+               This stops the form being red before the user does anything. -->
         <input
           type="text"
-          id="name"
           name="fullName"
           [(ngModel)]="contact.fullName"
           #fullName="ngModel"
-          placeholder="Your Full Name"
+          placeholder="Your full name"
           required
-          [class.error]="(fullName.invalid && (fullName.dirty || fullName.touched)) || (submitted && fullName.invalid)"
+          [class.error]="fullName.invalid && (fullName.touched || submitted)"
         />
-        <div
-          *ngIf="(fullName.invalid && (fullName.dirty || fullName.touched)) || (submitted && fullName.invalid)"
-          class="error-message"
-        >
-          Full name is required
-        </div>
-      </div>
+      </label>
+      <!-- *ngIf: only render this error text when the condition is true.
+           Same condition as the red border above, so they appear together. -->
+      <small
+        class="err"
+        *ngIf="fullName.invalid && (fullName.touched || submitted)"
+        >Full name is required</small
+      >
 
-      <!-- Email -->
-      <div class="form-group">
-        <label for="email">Email Address *</label>
+      <label
+        >Email Address *
+        <!-- type="email" + email validator: Angular checks the format contains @ etc.
+             Both required AND email must pass for emailField.invalid to be false. -->
         <input
           type="email"
-          id="email"
           name="email"
           [(ngModel)]="contact.email"
           #emailField="ngModel"
           placeholder="yourname@example.com"
           required
           email
-          [class.error]="(emailField.invalid && (emailField.dirty || emailField.touched)) || (submitted && emailField.invalid)"
+          [class.error]="
+            emailField.invalid && (emailField.touched || submitted)
+          "
         />
-        <div
-          *ngIf="(emailField.invalid && (emailField.dirty || emailField.touched)) || (submitted && emailField.invalid)"
-          class="error-message"
-        >
-          <div *ngIf="emailField.errors?.['required']">Valid email is required</div>
-          <div *ngIf="emailField.errors?.['email']">Invalid email format</div>
-        </div>
-      </div>
+      </label>
+      <small
+        class="err"
+        *ngIf="emailField.invalid && (emailField.touched || submitted)"
+        >Enter a valid email</small
+      >
 
-      <!-- Phone -->
-      <div class="form-group">
-        <label for="phone">Your Phone Number</label>
+      <label
+        >Phone Number
+        <!-- No required, no #reference, no error message:
+             this field is optional, so there is nothing to validate. -->
         <input
           type="tel"
-          id="phone"
           name="phone"
           [(ngModel)]="contact.phone"
-          #phoneField="ngModel"
-          placeholder="e.g. +234567892345"
+          placeholder="e.g. 0803 000 0000"
         />
-      </div>
+      </label>
 
-      <!-- Message -->
-      <div class="form-group">
-        <label for="message">Your Message *</label>
+      <label
+        >Your Message *
+        <!-- minlength="10": second validation rule on top of required.
+             messageField.invalid is true if empty OR shorter than 10 characters. -->
         <textarea
-          id="message"
           name="message"
           [(ngModel)]="contact.message"
           #messageField="ngModel"
           rows="5"
-          placeholder="Type your message here..."
+          placeholder="e.g. I have oily, acne-prone skin. Is the Vitamin C Serum okay for me?"
           required
           minlength="10"
-          [class.error]="(messageField.invalid && (messageField.dirty || messageField.touched)) || (submitted && messageField.invalid)"
+          [class.error]="
+            messageField.invalid && (messageField.touched || submitted)
+          "
         ></textarea>
-        <div
-          *ngIf="(messageField.invalid && (messageField.dirty || messageField.touched)) || (submitted && messageField.invalid)"
-          class="error-message"
-        >
-          <div *ngIf="messageField.errors?.['required']">Message is required</div>
-          <div *ngIf="messageField.errors?.['minlength']">
-            Message must be at least 10 characters long
-          </div>
-        </div>
-      </div>
+      </label>
+      <small
+        class="err"
+        *ngIf="messageField.invalid && (messageField.touched || submitted)"
+        >Message must be at least 10 characters</small
+      >
 
-      <!-- Submit Button -->
+      <!-- [disabled]="isLoading": property binding, button disabled while sending.
+           {{ isLoading ? 'Sending...' : 'Send Message' }}: interpolation with ternary,
+           shows different text depending on isLoading true/false. -->
       <button type="submit" [disabled]="isLoading">
-        <span *ngIf="!isLoading">Send Message To The Vendor</span>
-        <span *ngIf="isLoading">Sending...</span>
+        {{ isLoading ? "Sending..." : "Send Message" }}
       </button>
 
-      <!-- Server Response Messages -->
-      <div *ngIf="serverMessage" [class]="isSucess ? 'success-message' : 'error-message'">
+      <!-- *ngIf="serverMessage": hidden until TS sets a message.
+           [class]="isSuccess ? 'success' : 'err center'": swaps whole class,
+           green for success, red for error.
+           {{ serverMessage }}: prints the text from TS. -->
+      <p *ngIf="serverMessage" [class]="isSuccess ? 'success' : 'err center'">
         {{ serverMessage }}
-      </div>
+      </p>
     </form>
   </div>
 </section>
