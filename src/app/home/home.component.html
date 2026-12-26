@@ -1,4 +1,44 @@
-<div class="hero">
-  <!-- Typing Effect Target -->
-  <h1><span #typedElement></span></h1>
-</div>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="copy">
+      <p class="eyebrow">SKIN PROTECT CARE</p>
+      <h1>Trendy<br>Collection</h1>
+      <p class="typed"><span #typedElement></span></p>
+      <p class="sub">Clean, effective skincare for every skin type. Shop serums, cleansers and moisturisers that actually work.</p>
+      <div class="actions">
+        <a routerLink="/products" class="btn dark">Shop Now</a>
+        <a routerLink="/about" class="btn ghost">Our Story</a>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="circle"></div>
+      <img *ngIf="products[1]" [src]="products[1].image" [alt]="products[1].name">
+      <div class="stat top"><strong>20+</strong><span>Products</span></div>
+      <div class="stat bottom"><strong>100%</strong><span>Original</span></div>
+    </div>
+  </div>
+
+  <div class="trendy" *ngIf="products.length">
+    <div class="trendy-head">
+      <h2>Trendy Collection</h2>
+      <div class="arrows">
+        <button (click)="prev()" [disabled]="start===0">‹</button>
+        <button (click)="next()" [disabled]="start+3>=products.length">›</button>
+      </div>
+    </div>
+    <div class="cards">
+      <article class="card" *ngFor="let p of trendy">
+        <div><h3>{{ p.name }}</h3><strong>₦{{ p.price | number:'1.0-0' }}</strong>
+        <a routerLink="/products">Shop Now →</a></div>
+        <img [src]="p.image" [alt]="p.name" (error)="$any($event.target).src='assets/placeholder.png'">
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div><h3>🚚 Fast Delivery</h3><p>Nationwide delivery, carefully packed.</p></div>
+  <div><h3>✨ Original Products</h3><p>Sourced from trusted brands only.</p></div>
+  <div><h3>💬 Real Support</h3><p>Talk to us before you buy.</p></div>
+</section>
