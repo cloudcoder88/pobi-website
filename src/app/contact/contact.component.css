@@ -1,142 +1,137 @@
+/* :host = the <app-contact> element itself, the component's outer wrapper.
+   Styles here apply to the whole page area this component occupies. */
 :host {
-  display: block;
-  margin-top: 80px;
-  padding: 20px;
+  display: block;              /* custom elements are inline by default, block makes it behave like a div */
+  background: #fffbe6;         /* cream page background, matches Home/Products/About/Reviews */
+  font-family: Inter, system-ui, sans-serif; /* Inter if available, else the OS default font */
+  color: #111;                 /* default text colour, inherited by children unless overridden */
 }
 
-
-/* Layout */
-.contact-section {
-  background: #ffe6ef; /* soft pink background */
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  min-height: 100vh;
-  padding: 40px 20px;
-  box-sizing: border-box;
+/* .support = main container. This is where the two-column layout happens. */
+.support {
+  max-width: 1240px;           /* content never stretches wider than this on big screens */
+  margin: 0 auto;              /* 0 top/bottom, auto left/right = horizontally centred */
+  padding: 56px 20px 64px;     /* top, left/right, bottom. 20px sides stop text touching phone edges */
+  display: grid;               /* turn on CSS Grid layout */
+  grid-template-columns: 1fr 1fr; /* two equal columns: intro | form. 1fr = 1 fraction of space */
+  gap: 44px;                   /* space between the two columns */
+  align-items: start;          /* both columns start at the top, form card doesn't stretch tall */
 }
 
-/* Form container */
-.contact-container {
-  width: 100%;
-  max-width: 500px;
-  background: #ffffff;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+/* Small label above the heading, e.g. SUPPORT */
+.eyebrow {
+  letter-spacing: .24em;       /* wide spacing between letters, that premium label look */
+  font-size: 12px;
+  font-weight: 800;            /* extra bold */
+  margin: 0;                   /* remove browser default paragraph margin */
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 68px); /* clamp(min, preferred, max):
+                                        grows with screen width (6vw) but never below 42 or above 68 */
+  line-height: 1;              /* tight lines, no extra gap between "Ask POBI" and "before you buy" */
+  margin: 14px 0;              /* 14px top/bottom, 0 left/right */
+}
+
+/* Intro paragraph under heading */
+.lead {
+  color: #555;                 /* softer than pure black, easier to read for body text */
+  font-size: 17px;
+  line-height: 1.65;           /* 1.65 x font size per line, comfortable reading spacing */
+  max-width: 480px;            /* short lines read better than full-width lines */
+}
+
+/* The three yellow boxes: Product advice / Order help / Reviews */
+.points {
+  margin-top: 30px;
+  display: grid;               /* stack the boxes vertically with even spacing */
+  gap: 14px;
+}
+.points p {
+  background: #f6e86d;         /* POBI yellow, same as Home hero */
+  border-radius: 18px;         /* rounded corners */
+  padding: 16px 18px;          /* inner space: top/bottom, left/right */
+  margin: 0;                   /* gap handles spacing, so no margin needed */
+}
+.points strong,
+.points span { display: block; } /* force title and description onto separate lines */
+.points span { color: #444; margin-top: 3px; }
+
+/* White form card on the right */
+.card {
+  background: #fff;
+  border-radius: 28px;
   padding: 30px;
-  box-sizing: border-box;
-  transition: all 0.3s ease;
+  box-shadow: 0 12px 34px rgba(0,0,0,.07); /* offset-x, offset-y, blur, colour at 7% opacity.
+                                              Soft shadow = card floats above cream background */
 }
+.card h2 { margin: 0 0 20px; font-size: 26px; }
 
-/* Title */
-.contact-title {
-  text-align: center;
-  color: #e75480; /* rose pink */
-  font-size: 1.8rem;
-  font-weight: 600;
-  margin-bottom: 1.5rem;
-}
-
-/* Form Fields */
-.contact-form {
-  width: 100%;
-}
-
-.form-group {
-  margin-bottom: 1.2rem;
-}
-
+/* label wraps each input, so clicking label text focuses the input */
 label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-  color: #444;
-  font-size: 0.95rem;
+  display: block;              /* each label/input pair on its own line */
+  font-weight: 600;
+  font-size: 14px;
+  margin: 16px 0 0;            /* space above each field group */
 }
 
-input,
-textarea {
+/* Shared style for text/email/tel inputs AND textarea */
+input, textarea {
   width: 100%;
-  padding: 0.8rem 1rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: border 0.3s ease, box-shadow 0.3s ease;
-  box-sizing: border-box;
+  box-sizing: border-box;      /* CRITICAL: padding/border counted INSIDE width.
+                                  Without this, width:100% + padding overflows the card */
+  margin-top: 7px;             /* gap between label text and the input box */
+  padding: 13px 15px;          /* inner typing space, also makes tap target bigger on mobile */
+  border: 1.5px solid #e3e3d8;
+  border-radius: 14px;
+  font: inherit;               /* inputs don't inherit page font by default, force them to */
+  background: #fff;
 }
 
-input:focus,
-textarea:focus {
-  border-color: #e75480;
-  box-shadow: 0 0 0 3px rgba(231, 84, 128, 0.15);
-  outline: none;
+/* :focus = user clicked/tabbed into the field */
+input:focus, textarea:focus {
+  outline: none;               /* remove ugly default browser outline... */
+  border-color: #2e5cff;       /* ...replace with our blue border */
+  box-shadow: 0 0 0 3px rgba(46,92,255,.14); /* soft blue glow ring around field */
 }
 
-input.error,
-textarea.error {
-  border-color: #dc3545;
-}
+/* .error class is added/removed by Angular: [class.error]="..." in HTML */
+input.error, textarea.error { border-color: #dc3545; } /* red border = invalid field */
 
-/* Button */
+textarea { resize: vertical; }  /* user can drag taller, but not wider (would break layout) */
+
 button {
   width: 100%;
-  background-color: #e75480;
+  margin-top: 22px;
+  background: #111;            /* black pill button, matches Shop/Add to Cart */
   color: #fff;
-  font-size: 1rem;
-  padding: 0.9rem 1.2rem;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.3s ease, transform 0.2s ease;
+  border: 0;                   /* remove default button border */
+  padding: 15px;
+  border-radius: 999px;        /* huge radius = fully rounded pill shape */
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;             /* hand cursor on hover, signals clickable */
 }
+button:hover:not(:disabled) { background: #2e5cff; } /* blue on hover, but not while sending */
+button:disabled { opacity: .55; cursor: not-allowed; } /* faded while isLoading = true */
 
-button:hover:not(:disabled) {
-  background-color: #c9426c;
-  transform: translateY(-2px);
-}
-
-button:disabled {
-  background-color: #f1a7bb;
-  cursor: not-allowed;
-}
-
-/* Messages */
-.error-message {
+/* Validation error text under fields */
+.err {
   color: #dc3545;
-  font-size: 0.875rem;
-  margin-top: 0.25rem;
+  font-size: 13px;
+  display: block;              /* own line under the input */
+  margin-top: 6px;
 }
 
-.success-message {
-  color: #28a745;
-  font-size: 1rem;
-  margin-top: 1rem;
-  text-align: center;
-}
+/* Success message after sending */
+.success { color: #16803c; text-align: center; font-weight: 600; }
+.center { text-align: center; } /* reused for error server message */
 
-/* Mobile Responsive */
-@media (max-width: 600px) {
-  .contact-container {
-    padding: 20px;
-    border-radius: 10px;
+/* MEDIA QUERY: rules inside only apply when screen is 860px wide or less (tablet/phone) */
+@media (max-width: 860px) {
+  .support {
+    grid-template-columns: 1fr; /* collapse two columns into ONE stacked column */
+    padding-top: 36px;
   }
-
-  .contact-title {
-    font-size: 1.6rem;
-  }
-
-  label {
-    font-size: 1rem;
-  }
-
-  input,
-  textarea {
-    font-size: 1rem;
-    padding: 0.9rem;
-  }
-
-  button {
-    font-size: 1rem;
-    padding: 1rem;
-  }
+  .card { padding: 22px; }      /* tighter card padding on small screens */
 }
