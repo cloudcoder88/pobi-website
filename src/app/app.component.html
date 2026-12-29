@@ -1,3 +1,11 @@
+<!-- ============================================================
+     MOBILE SIDEBAR MENU
+     PrimeNG p-sidebar: slide-in panel from left.
+     [(visible)] = two-way binding: component variable sidebarVisible
+     controls open/close, and sidebar updates it back when X clicked.
+     [modal]="true" = dark overlay behind, click outside to close.
+     [baseZIndex] = stacking order, must sit above fixed toolbar (1000).
+     ============================================================ -->
 <p-sidebar
   [(visible)]="sidebarVisible"
   [modal]="true"
@@ -5,18 +13,28 @@
   position="left"
   styleClass="pobi-sidebar"
 >
+  <!-- Logo block at top of sidebar -->
   <div class="sidebar-head">
     <span class="logo">POBI</span>
     <span class="logo-sub">Skincare</span>
   </div>
+
+  <!-- Sidebar navigation links.
+       EVERY link must be <li> INSIDE this <ul>, otherwise it misses
+       .sidebar-links styling and shows as bullet + purple link.
+       (click) closes sidebar after tapping, else it stays open over new page.
+       routerLinkActive="active" adds .active class to current page link. -->
   <ul class="sidebar-links">
     <li>
+      <!-- exact:true on Home only, else "/" matches every route
+           and Home would look active on all pages -->
       <a
         routerLink="/"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
         (click)="sidebarVisible = false"
-        ><mat-icon>home</mat-icon>Home</a
+      >
+        <mat-icon>home</mat-icon>Home</a
       >
     </li>
     <li>
@@ -24,7 +42,8 @@
         routerLink="/products"
         routerLinkActive="active"
         (click)="sidebarVisible = false"
-        ><mat-icon>shopping_bag</mat-icon>Products</a
+      >
+        <mat-icon>shopping_bag</mat-icon>Products</a
       >
     </li>
     <li>
@@ -32,7 +51,8 @@
         routerLink="/about"
         routerLinkActive="active"
         (click)="sidebarVisible = false"
-        ><mat-icon>info</mat-icon>About</a
+      >
+        <mat-icon>info</mat-icon>About</a
       >
     </li>
     <li>
@@ -40,39 +60,68 @@
         routerLink="/reviews"
         routerLinkActive="active"
         (click)="sidebarVisible = false"
-        ><mat-icon>star</mat-icon>Reviews</a
       >
+        <mat-icon>star</mat-icon>Reviews</a
+      >
+    </li>
+    <li>
+      <!-- Contact: was desktop-only before, mobile users could not reach it -->
+      <a
+        routerLink="/contact"
+        routerLinkActive="active"
+        (click)="sidebarVisible = false"
+      >
+        <mat-icon>mail</mat-icon>Contact</a
+      >
+    </li>
+    <li>
+      <!-- Cart: shopping_cart icon, different from Products bag icon.
+           Count pill shows only when cart has items. -->
+      <a
+        routerLink="/checkout"
+        routerLinkActive="active"
+        (click)="sidebarVisible = false"
+      >
+        <mat-icon>shopping_cart</mat-icon>Cart
+        @if (cartCount > 0) {
+          <span class="sidebar-cart-count">{{ cartCount }}</span>
+        }
+      </a>
     </li>
   </ul>
 
-  <li>
-    <a
-      routerLink="/checkout"
-      routerLinkActive="active"
-      (click)="sidebarVisible = false"
-    >
-      <mat-icon>shopping_bag</mat-icon>Cart</a
-    >
-  </li>
-
+  <!-- Auth buttons at bottom of sidebar -->
   <div class="sidebar-auth">
-    <a routerLink="/login" (click)="sidebarVisible = false" class="btn-outline"
-      ><mat-icon>person</mat-icon>Login</a
+    <a routerLink="/login" (click)="sidebarVisible = false" class="btn-outline">
+      <mat-icon>person</mat-icon>Login</a
     >
     <a
       routerLink="/registration"
       (click)="sidebarVisible = false"
       class="btn-black"
-      >Create account</a
+    >
+      Create account</a
     >
   </div>
 </p-sidebar>
 
+<!-- ============================================================
+     TOP TOOLBAR / HEADER
+     Fixed at top, visible on every page.
+     Mobile: hamburger + logo + icons. Desktop: + centre nav links.
+     ============================================================ -->
 <header class="toolbar">
+  <!-- Hamburger: opens sidebar. Hidden on desktop via CSS media query? 
+       No, currently always visible. TODO: hide >=900px if desired. -->
   <button mat-icon-button (click)="sidebarVisible = true" aria-label="Menu">
     <mat-icon>menu</mat-icon>
   </button>
+
+  <!-- Logo, clicking goes home -->
   <a routerLink="/" class="logo">POBI<span>Skincare</span></a>
+
+  <!-- Desktop navigation: display:none on mobile, flex >=900px (see CSS).
+       Keep this list in sync with sidebar links above. -->
   <nav class="desktop-nav">
     <a routerLink="/">Home</a>
     <a routerLink="/products">Products</a>
@@ -80,16 +129,27 @@
     <a routerLink="/reviews">Reviews</a>
     <a routerLink="/contact">Contact</a>
   </nav>
+
+  <!-- Right-side icons: search, account, cart -->
   <div class="toolbar-actions">
     <button mat-icon-button aria-label="Search">
       <mat-icon>search</mat-icon>
     </button>
-    <a mat-icon-button routerLink="/login" aria-label="Account"
-      ><mat-icon>person_outline</mat-icon></a
+
+    <a mat-icon-button routerLink="/login" aria-label="Account">
+      <mat-icon>person_outline</mat-icon>
+    </a>
+
+    <!-- Cart button. class="cart-btn" gives position:relative in CSS,
+         badge positions itself against THIS button.
+         Badge must be INSIDE this link, not in a separate element. -->
+    <a
+      mat-icon-button
+      routerLink="/checkout"
+      aria-label="Cart"
+      class="cart-btn"
     >
-    <a mat-icon-button routerLink="/checkout" aria-label="Cart"
-      ><mat-icon>shopping_bag</mat-icon></a
-    ><a>
+      <mat-icon>shopping_bag</mat-icon>
       @if (cartCount > 0) {
         <span class="cart-badge">{{ cartCount }}</span>
       }
@@ -97,4 +157,9 @@
   </div>
 </header>
 
+<!-- ============================================================
+     PAGE CONTENT
+     router-outlet = placeholder where current route's component renders.
+     .page adds top padding so content is not hidden under fixed toolbar.
+     ============================================================ -->
 <main class="page"><router-outlet></router-outlet></main>

@@ -1,45 +1,175 @@
-:host{display:block;background:#fafaf9;color:#111;font-family:Inter,system-ui,sans-serif}
-.toolbar{position:fixed;inset:0 0 auto 0;height:64px;background:#fff;border-bottom:1px solid #e7e5e4;display:flex;align-items:center;gap:16px;padding:0 16px;z-index:1000}
-.logo{font-weight:800;letter-spacing:.18em;color:#111;text-decoration:none;font-size:20px}
-.logo span{font-weight:400;letter-spacing:.08em;margin-left:8px;color:#57534e;font-size:14px}
-.desktop-nav{display:none;gap:28px;margin:0 auto}
-.desktop-nav a{color:#292524;text-decoration:none;font-size:14px;font-weight:500}
-.desktop-nav a:hover{text-decoration:underline;text-underline-offset:6px}
-.toolbar-actions{margin-left:auto;display:flex;align-items:center}
-.page{padding-top:64px;min-height:100vh;background:#fafaf9}
-.sidebar-head{padding:8px 4px 20px;border-bottom:1px solid #e7e5e4;margin-bottom:16px}
-.logo-sub{display:block;color:#78716c;font-size:13px;margin-top:4px}
-.sidebar-links{list-style:none;padding:0;margin:0}
-.sidebar-links a{display:flex;align-items:center;gap:14px;color:#1c1917;text-decoration:none;font-size:16px;padding:13px 12px;border-radius:10px}
-.sidebar-links a:hover,.sidebar-links a.active{background:#f5f5f4}
-.sidebar-auth{display:grid;gap:10px;margin-top:28px}
-.btn-outline,.btn-black{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px;border-radius:999px;text-decoration:none;font-weight:600}
-.btn-outline{border:1px solid #d6d3d1;color:#111}
-.btn-black{background:#111;color:#fff}
-@media(min-width:900px){.desktop-nav{display:flex}.toolbar{padding:0 32px}}
-
-
-
-/* Bag button: position relative makes it the anchor
-   that the badge positions itself against */
-.cart-btn {
-  position: relative;
+/* :host = <app-root> element itself. Base font/colour for whole app shell. */
+:host {
+  display: block;
+  background: #fafaf9;
+  color: #111;
+  font-family: Inter, system-ui, sans-serif;
 }
 
-/* Small blue circle with item count, top-right corner of bag icon */
+/* ---------- Toolbar ---------- */
+/* position:fixed + inset:0 0 auto 0 = pinned top, full width.
+   height 64px must match .page padding-top below.
+   z-index 1000 = above page content, below sidebar (10000). */
+.toolbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 64px;
+  background: #fff;
+  border-bottom: 1px solid #e7e5e4;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  z-index: 1000;
+}
+
+/* Logo text. span = "Skincare" part, lighter and smaller. */
+.logo {
+  font-weight: 800;
+  letter-spacing: .18em;
+  color: #111;
+  text-decoration: none;
+  font-size: 20px;
+}
+.logo span {
+  font-weight: 400;
+  letter-spacing: .08em;
+  margin-left: 8px;
+  color: #57534e;
+  font-size: 14px;
+}
+
+/* Desktop nav: hidden on mobile first (mobile-first design),
+   shown in media query at bottom. margin:0 auto centres it. */
+.desktop-nav {
+  display: none;
+  gap: 28px;
+  margin: 0 auto;
+}
+.desktop-nav a {
+  color: #292524;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+.desktop-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px; /* gap between text and underline */
+}
+
+/* Right icons. margin-left:auto pushes group to far right. */
+.toolbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- Cart badge ---------- */
+/* Anchor: badge positions against this button, not the page */
+.cart-btn { position: relative; }
+
+/* Blue count circle, top-right corner of bag icon */
 .cart-badge {
-  position: absolute;   /* float on top of button, out of normal flow */
+  position: absolute;    /* floats over button, out of normal flow */
   top: 2px;
   right: 2px;
-  background: #2e5cff;  /* POBI blue */
+  background: #2e5cff;   /* POBI blue */
   color: #fff;
   font-size: 11px;
   font-weight: 700;
-  min-width: 18px;      /* min-width not width, so "10" still fits */
+  min-width: 18px;       /* min-width so "10" still fits */
   height: 18px;
-  border-radius: 999px; /* pill/circle */
+  border-radius: 999px;  /* circle/pill */
   display: grid;
-  place-items: center;  /* centre number inside circle */
+  place-items: center;   /* centre number */
   padding: 0 4px;
-  pointer-events: none; /* clicks pass through badge to the button under it */
+  pointer-events: none;  /* clicks pass through to button underneath */
+}
+
+/* ---------- Page content ---------- */
+/* padding-top = toolbar height, else fixed toolbar covers page top */
+.page {
+  padding-top: 64px;
+  min-height: 100vh;
+  background: #fafaf9;
+}
+
+/* ---------- Sidebar ---------- */
+/* padding-top 28px: PrimeNG close X sits in header row above this,
+   extra space stops POBI logo being clipped/overlapped */
+.sidebar-head {
+  padding: 28px 4px 20px;
+  border-bottom: 1px solid #e7e5e4;
+  margin-bottom: 16px;
+}
+.logo-sub {
+  display: block;
+  color: #78716c;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Remove default list bullets/indent */
+.sidebar-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Each sidebar link: icon + text row, big tap target for mobile.
+   Only applies to <a> inside .sidebar-links, which is why
+   Cart <li> must be inside the <ul>. */
+.sidebar-links a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #1c1917;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 13px 12px;
+  border-radius: 10px;
+}
+/* Hover + current page (.active from routerLinkActive) */
+.sidebar-links a:hover,
+.sidebar-links a.active { background: #f5f5f4; }
+
+/* Cart count pill in sidebar, margin-left:auto pushes to right edge */
+.sidebar-cart-count {
+  margin-left: auto;
+  background: #2e5cff;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+}
+
+/* Login / Create account buttons, stacked with gap */
+.sidebar-auth {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+.btn-outline, .btn-black {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.btn-outline { border: 1px solid #d6d3d1; color: #111; }
+.btn-black { background: #111; color: #fff; }
+
+/* ---------- Desktop breakpoint ---------- */
+/* 900px and wider: show centre nav, wider toolbar padding */
+@media (min-width: 900px) {
+  .desktop-nav { display: flex; }
+  .toolbar { padding: 0 32px; }
 }
