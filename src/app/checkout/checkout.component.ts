@@ -45,10 +45,7 @@ export class CheckoutComponent implements OnInit {
     this.cartService.removeFromCart(item.id);
   }
 
-  clearCart() {
-    this.cartService.clearCart(); // returns nothing now, do NOT assign it
-    // cart$ subscription above updates cartItems + total automatically
-  }
+  //i deleted the clear cart
 
   // Login check: token exists in localStorage?
   // Real JWT comes from backend later, fake token works same way for now.
@@ -72,6 +69,13 @@ export class CheckoutComponent implements OnInit {
     // TODO next: POST order to backend (orders + order_items), then payment.
     // Placeholder so button isn't dead while we build that:
     alert('Logged in. Order creation is the next step we build.');
+  }
+
+  clearCart() {
+    // confirm() = browser popup OK/Cancel. Stops accidental cart wipe.
+    const sure = confirm('Clear your whole cart? This cannot be undone.');
+    if (!sure) return; // user pressed Cancel, do nothing
+    this.cartService.clearCart();
   }
 
   // WhatsApp checkout: same login gate, then open WhatsApp with order pre-filled.
