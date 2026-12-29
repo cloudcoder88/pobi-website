@@ -1,53 +1,89 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CartService } from '../services/cart.service';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
+import { CartService, CartItem } from '../services/cart.service';
 
 @Component({
   selector: 'app-checkout',
   standalone: true,
   imports: [CommonModule, RouterModule],
   templateUrl: './checkout.component.html',
-  styleUrls: ['./checkout.component.css']
+  styleUrls: ['./checkout.component.css'],
 })
-export class CheckoutComponent {
-  cartItems: any[] = [];
+export class CheckoutComponent implements OnInit {
+  cartItems: CartItem[] = [];
   total = 0;
 
-  // 🔹 Add your WhatsApp number here
-  whatsappNumber: string = '2347067087820'; // Replace with your business number (no "+" sign)
+  // Business WhatsApp, country code + number, no + sign, no spaces
+  whatsappNumber = '2347067087820'; //will change this number to mine
 
-  constructor(public cartService: CartService) {}
+  constructor(
+    private cartService: CartService,
+    private router: Router, // needed to redirect to login
+  ) {}
 
   ngOnInit() {
-    this.cartItems = this.cartService.getCart();
-    this.calculateTotal();
+    // Subscribe, don't just load once.
+    // Any add/remove/quantity change updates this page automatically.
+    this.cartService.cart$.subscribe((items) => {
+      this.cartItems = items;
+      this.total = this.cartService.getTotalPrice(); // price x quantity, handled in service
+    });
   }
 
-  calculateTotal() {
-    this.total = this.cartItems.reduce((sum, item) => sum + item.price, 0);
+  // Quantity +/- buttons in HTML call these
+  increase(item: CartItem) {
+    this.cartService.updateQuantity(item.id, item.quantity + 1);
   }
 
-  checkoutViaWhatsApp() {
-    if (this.cartItems.length === 0) {
-      alert('Your cart is empty!');
-      return;
-    }
-
-    const message = this.cartItems
-      .map(item => `🛍️ ${item.name} - ₦${item.price}`)
-      .join('%0A');
-// checkout message which is pre-loaded when the user hits "checkout via whatsapp",products,price and text 
-    const totalMessage = `%0A💰 *Total:* ₦${this.total}`;
-    const finalMessage = `Hello! I'm interested in purchasing the following items:%0A${message}${totalMessage}`;
-    const whatsappURL = `https://wa.me/${this.whatsappNumber}?text=${finalMessage}`;
-
-    window.open(whatsappURL, '_blank');
+  decrease(item: CartItem) {
+    // Service removes item if quantity drops below 1
+    this.cartService.updateQuantity(item.id, item.quantity - 1);
   }
 
-// clears the cart of selected items
+  remove(item: CartItem) {
+    this.cartService.removeFromCart(item.id);
+  }
+
   clearCart() {
-    this.cartItems = this.cartService.clearCart();
-    this.total = 0;
+    this.cartService.clearCart(); // returns nothing now, do NOT assign it
+    // cart$ subscription above updates cartItems + total automatically
+  }
+
+  // Login check: token exists in localStorage?
+  // Real JWT comes from backend later, fake token works same way for now.
+  private isLoggedIn(): boolean {
+    return !!localStorage.getItem('token'); // !! converts string/null to true/false
+  }
+
+  // Send to login, remember where they came from.
+  // After login we will read returnUrl and send them back here, cart intact.
+  private goToLogin() {
+    this.router.navigate(['/login'], {
+      queryParams: { returnUrl: '/checkout' },
+    });
+  }
+
+  // Main checkout: login gate first, payment/order creation next step
+  checkout() {
+    if (this.cartItems.length === 0) return;
+    if (!this.isLoggedIn()) return this.goToLogin();
+
+    // TODO next: POST order to backend (orders + order_items), then payment.
+    // Placeholder so button isn't dead while we build that:
+    alert('Logged in. Order creation is the next step we build.');
+  }
+
+  // WhatsApp checkout: same login gate, then open WhatsApp with order pre-filled.
+  // Message building lives in CartService, already fixed double-encoding there.
+  checkoutViaWhatsApp() {
+    if (this.cartItems.length === 0) return;
+    if (!this.isLoggedIn()) return this.goToLogin();
+
+    const message = this.cartService.generateWhatsAppMessage();
+    window.open(
+      `https://wa.me/${this.whatsappNumber}?text=${message}`,
+      '_blank',
+    );
   }
 }

@@ -1,28 +1,63 @@
-<section class="checkout-container">
-  <h2>🛒 Your Cart</h2>
+<section class="checkout">
+  <p class="eyebrow">CART</p>
+  <h1>Your Cart</h1>
 
-  <div *ngIf="cartItems.length === 0" class="empty-cart">
-    <p>Your cart is empty.</p>
-    <a routerLink="/products" class="btn">Continue Shopping   🛒</a>
-  </div>
+  <!-- Empty state -->
+  @if (cartItems.length === 0) {
+    <div class="empty">
+      <p>Your cart is empty.</p>
+      <a routerLink="/products" class="btn-black">Continue Shopping</a>
+    </div>
+  }
 
-  <div *ngIf="cartItems.length > 0">
-    <ul class="cart-list">
-      <li *ngFor="let item of cartItems" class="cart-item">
-        <img [src]="item.image" [alt]="item.name" />
-        <div>
-          <h3>{{ item.name }}</h3>
-          <p>₦{{ item.price }}</p>
-        </div>
-      </li>
-    </ul>
+  <!-- Cart with items -->
+  @if (cartItems.length > 0) {
+    <div class="layout">
+      <!-- Left: item list -->
+      <ul class="cart-list">
+        @for (item of cartItems; track item.id) {
+          <li class="cart-item">
+            <img [src]="item.image" [alt]="item.name" />
+            <div class="info">
+              <h3>{{ item.name }}</h3>
+              <!-- number pipe adds commas: 28000 -> 28,000 -->
+              <p>₦{{ item.price | number }}</p>
+              <button class="remove" (click)="remove(item)">Remove</button>
+            </div>
 
-    <h3 class="total">Total: ₦{{ total }}</h3>
+            <!-- Quantity controls -->
+            <div class="qty">
+              <button (click)="decrease(item)" aria-label="Decrease">−</button>
+              <span>{{ item.quantity }}</span>
+              <button (click)="increase(item)" aria-label="Increase">+</button>
+            </div>
 
-    <button class="whatsapp-btn" (click)="checkoutViaWhatsApp()">
-      <i class="pi pi-whatsapp"></i> Checkout via WhatsApp
-    </button>
+            <!-- Line total: price x quantity -->
+            <strong class="line-total"
+              >₦{{ item.price * item.quantity | number }}</strong
+            >
+          </li>
+        }
+      </ul>
 
-    <button class="clear-btn" (click)="clearCart()">Clear Cart</button>
-  </div>
+      <!-- Right: summary box -->
+      <aside class="summary">
+        <h2>Order Summary</h2>
+        <p class="row">
+          <span>Subtotal</span><strong>₦{{ total | number }}</strong>
+        </p>
+        <p class="note">Delivery calculated after order confirmation.</p>
+
+        <button class="btn-black full" (click)="checkout()">Checkout</button>
+
+        <!-- Green WhatsApp option, users love it, but now behind login -->
+        <button class="whatsapp-btn" (click)="checkoutViaWhatsApp()">
+          <i class="pi pi-whatsapp"></i> Order via WhatsApp
+        </button>
+
+        <button class="clear-btn" (click)="clearCart()">Clear Cart</button>
+        <a routerLink="/products" class="continue">Continue shopping</a>
+      </aside>
+    </div>
+  }
 </section>

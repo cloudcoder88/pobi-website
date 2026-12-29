@@ -1,42 +1,63 @@
-.checkout-container {
-  padding: 20px;
-  text-align: center;
-}
+/* :host = <app-checkout> element */
+:host { display: block; background: #fffbe6; font-family: Inter, system-ui, sans-serif; color: #111; }
 
-.cart-list {
-  list-style: none;
-  padding: 0;
-}
+.checkout { max-width: 1240px; margin: 0 auto; padding: 48px 20px 64px; }
+.eyebrow { letter-spacing: .24em; font-size: 12px; font-weight: 800; margin: 0; }
+h1 { font-size: clamp(38px, 5vw, 56px); margin: 12px 0 32px; line-height: 1; }
 
+/* Two columns: items left, summary right */
+.layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
+
+.cart-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .cart-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #ccc;
-  padding: 10px 0;
+  display: flex; align-items: center; gap: 16px;
+  background: #fff; border-radius: 22px; padding: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.05);
 }
+.cart-item img { width: 76px; height: 76px; object-fit: cover; border-radius: 16px; background: #f6e86d; }
+.info { flex: 1; } /* takes remaining space, pushes qty + total right */
+.info h3 { margin: 0 0 4px; font-size: 16px; }
+.info p { margin: 0; color: #555; }
+.remove { background: none; border: 0; padding: 6px 0 0; color: #dc3545; font: inherit; font-size: 13px; cursor: pointer; }
 
-.cart-item img {
-  width: 60px;
-  height: 60px;
-  border-radius: 8px;
-  margin-right: 15px;
-}
+/* Quantity pill: - 2 + */
+.qty { display: flex; align-items: center; gap: 10px; background: #fffbe6; border-radius: 999px; padding: 6px 10px; }
+.qty button { width: 28px; height: 28px; border-radius: 50%; border: 0; background: #111; color: #fff; font-size: 16px; cursor: pointer; }
+.qty span { font-weight: 700; min-width: 16px; text-align: center; }
+.line-total { min-width: 92px; text-align: right; }
 
-.total {
-  font-size: 18px;
-  margin-top: 10px;
-  font-weight: bold;
+/* Summary card */
+.summary { background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,.05); }
+.summary h2 { margin: 0 0 18px; font-size: 22px; }
+.row { display: flex; justify-content: space-between; font-size: 17px; margin: 0; }
+.note { color: #777; font-size: 13px; margin: 8px 0 20px; }
+
+.btn-black {
+  display: inline-block; background: #111; color: #fff; border: 0;
+  padding: 15px 28px; border-radius: 999px; font: inherit; font-weight: 700;
+  text-decoration: none; cursor: pointer; text-align: center;
 }
+.btn-black:hover { background: #2e5cff; }
+.full { width: 100%; box-sizing: border-box; }
 
 .whatsapp-btn {
-  background-color: #25d366;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  font-size: 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-top: 15px;
+  width: 100%; margin-top: 12px; background: #25d366; color: #fff; border: 0;
+  padding: 15px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer;
 }
+.whatsapp-btn:hover { background: #1da851; }
 
+.clear-btn {
+  width: 100%; margin-top: 12px; background: none; border: 0;
+  color: #dc3545; font: inherit; font-size: 14px; cursor: pointer; padding: 8px;
+}
+.continue { display: block; text-align: center; margin-top: 8px; color: #2e5cff; font-weight: 600; text-decoration: none; font-size: 14px; }
+
+.empty { background: #fff; border-radius: 26px; padding: 48px 24px; text-align: center; }
+.empty p { color: #555; font-size: 17px; margin: 0 0 20px; }
+
+/* Stack columns on tablet/phone */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .cart-item { flex-wrap: wrap; }
+  .line-total { min-width: 0; }
+}
