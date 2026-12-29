@@ -1,0 +1,156 @@
+
+/* :host = the <app-registration> element itself */
+:host {
+  display: block;
+  background: #fffbe6; /* cream, same as every other page now */
+  font-family: Inter, system-ui, sans-serif;
+  color: #111;
+}
+
+/* Outer wrapper: centres the card on the screen */
+.auth-wrapper {
+  min-height: calc(100vh - 80px); /* full screen height minus navbar.
+                                     80px is a guess, adjust if your navbar is taller/shorter */
+  display: grid;
+  place-items: center;   /* shorthand for align-items + justify-items: center.
+                            Card sits dead centre, vertically and horizontally */
+  padding: 40px 20px;    /* breathing room so card never touches screen edges on mobile */
+  box-sizing: border-box;
+}
+
+/* The white card holding the form */
+.auth-card {
+  width: 100%;
+  max-width: 460px;      /* form cards should be narrow, wide forms look broken */
+  background: #fff;
+  border-radius: 28px;   /* same radius as Contact card */
+  padding: 36px 32px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.07); /* soft float shadow, same as Contact */
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;      /* clips the yellow bar below to the card's rounded corners */
+}
+
+/* Yellow accent bar across the top of the card.
+   ::before = a fake element inserted before the card's content.
+   content:'' is required or it won't render at all. */
+.auth-card::before {
+  content: '';
+  position: absolute;    /* taken out of normal flow, positioned against .auth-card
+                            (that's why .auth-card needs position:relative) */
+  top: 0; left: 0; right: 0;
+  height: 10px;
+  background: #f6e86d;   /* POBI yellow */
+}
+
+.auth-card h2 {
+  margin: 6px 0 8px;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0 0 26px;
+  color: #555;
+}
+
+/* One label + input + error group */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;        /* label on its own line above input */
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  box-sizing: border-box; /* padding counted inside width, no overflow */
+  padding: 13px 15px;
+  border: 1.5px solid #e3e3d8;
+  border-radius: 14px;
+  font: inherit;          /* inputs don't inherit font automatically */
+  background: #fff;
+}
+
+/* User clicked into the field */
+.form-group input:focus {
+  outline: none;          /* remove default browser outline */
+  border-color: #2e5cff;  /* POBI blue */
+  box-shadow: 0 0 0 3px rgba(46,92,255,.14); /* soft blue glow */
+}
+
+/* Angular auto-adds .ng-invalid and .ng-touched classes to inputs.
+   This selector means: input that is BOTH invalid AND touched.
+   No [class.error] binding needed here like Contact, Reactive Forms does it for you. */
+.form-group input.ng-invalid.ng-touched {
+  border-color: #dc3545; /* red border */
+}
+
+/* Small red validation text under a field */
+.error {
+  display: block;
+  color: #dc3545;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Backend error, e.g. "Email already registered" - comes from errorMessage in TS */
+.error-box {
+  background: #fdecec;
+  color: #b42318;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  margin-top: 6px;
+  background: #111;       /* black pill, matches Shop / Send Message */
+  color: #fff;
+  border: 0;
+  padding: 15px;
+  border-radius: 999px;   /* pill shape */
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: #2e5cff;
+}
+
+button[type="submit"]:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* "Already have an account? Login" */
+.switch-auth {
+  text-align: center;
+  color: #555;
+  margin: 20px 0 0;
+  font-size: 14px;
+}
+
+.switch-auth a {
+  color: #2e5cff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.switch-auth a:hover {
+  text-decoration: underline;
+}
+
+/* Small phones: tighten padding so form gets more width */
+@media (max-width: 480px) {
+  .auth-wrapper { padding: 24px 14px; }
+  .auth-card { padding: 30px 20px; border-radius: 22px; }
+  .auth-card h2 { font-size: 27px; }
+}
