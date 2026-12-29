@@ -42,18 +42,19 @@
         (click)="sidebarVisible = false"
         ><mat-icon>star</mat-icon>Reviews</a
       >
-    </ul>
-
-    <li>
-      <a
-        routerLink="/checkout"
-        routerLinkActive="active"
-        (click)="sidebarVisible = false"
-      >
-        <mat-icon>shopping_bag</mat-icon>Cart</a
-      >
     </li>
   </ul>
+
+  <li>
+    <a
+      routerLink="/checkout"
+      routerLinkActive="active"
+      (click)="sidebarVisible = false"
+    >
+      <mat-icon>shopping_bag</mat-icon>Cart</a
+    >
+  </li>
+
   <div class="sidebar-auth">
     <a routerLink="/login" (click)="sidebarVisible = false" class="btn-outline"
       ><mat-icon>person</mat-icon>Login</a
