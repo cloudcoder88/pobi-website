@@ -17,3 +17,29 @@
 .btn-outline{border:1px solid #d6d3d1;color:#111}
 .btn-black{background:#111;color:#fff}
 @media(min-width:900px){.desktop-nav{display:flex}.toolbar{padding:0 32px}}
+
+
+
+/* Bag button: position relative makes it the anchor
+   that the badge positions itself against */
+.cart-btn {
+  position: relative;
+}
+
+/* Small blue circle with item count, top-right corner of bag icon */
+.cart-badge {
+  position: absolute;   /* float on top of button, out of normal flow */
+  top: 2px;
+  right: 2px;
+  background: #2e5cff;  /* POBI blue */
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 18px;      /* min-width not width, so "10" still fits */
+  height: 18px;
+  border-radius: 999px; /* pill/circle */
+  display: grid;
+  place-items: center;  /* centre number inside circle */
+  padding: 0 4px;
+  pointer-events: none; /* clicks pass through badge to the button under it */
+}
