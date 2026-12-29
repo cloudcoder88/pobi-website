@@ -154,3 +154,17 @@ button[type="submit"]:disabled {
   .auth-card { padding: 30px 20px; border-radius: 22px; }
   .auth-card h2 { font-size: 27px; }
 }
+
+
+
+
+.form-group input {
+  /* ...your existing styles... */
+  color: #111;                    /* typed text colour, force it dark */
+  caret-color: #111;              /* the blinking cursor colour */
+  -webkit-text-fill-color: #111;  /* Chrome autofill sometimes overrides color, this beats it */
+}
+
+.form-group input::placeholder {
+  color: #999; /* placeholder grey, separate from typed text */
+}
