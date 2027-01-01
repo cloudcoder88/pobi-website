@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { ApiService } from '../services/api.service';
 
 @Component({
   selector: 'app-login',
@@ -13,6 +14,7 @@ import { CommonModule } from '@angular/common';
 export class LoginComponent {
   private fb = inject(FormBuilder);
   private router = inject(Router);
+  private api = inject(ApiService);
 
   isLoading = false;
   errorMessage = '';
@@ -30,14 +32,21 @@ export class LoginComponent {
 
     const { email, password } = this.loginForm.value;
 
-    setTimeout(() => {
-      this.isLoading = false;
-      if (email === 'test@test.com' && password === '123456') {
-        localStorage.setItem('token', 'fake-token-123');
+    /* Real login: backend checks email + bcrypt password, returns token + user
+        i replaced the fake API TEST simulation with real backend call via api service
+        */
+    this.api.login({ email, password }).subscribe({
+      next: (res: any) => {
+        this.isLoading = false;
+        // Step 3: save real token + user so app remembers login after refresh
+        localStorage.setItem('token', res.token);
+        localStorage.setItem('user', JSON.stringify(res.user));
         this.router.navigate(['/dashboard']);
-      } else {
-        this.errorMessage = 'Invalid email or password';
-      }
-    }, 1000);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.errorMessage = err.error?.message || 'Server error, try again';
+      },
+    });
   }
 }

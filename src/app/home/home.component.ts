@@ -25,7 +25,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
   constructor(private http: HttpClient) {}
 
   ngOnInit() {
-    this.http.get<any[]>('http://localhost:5000/api/products').subscribe({
+    //i changed the port number from 5000 to 5050 to match the backend
+    this.http.get<any[]>('http://localhost:5050/api/products').subscribe({
       next: (data) =>
         (this.products = data.map((p) => ({
           ...p,
