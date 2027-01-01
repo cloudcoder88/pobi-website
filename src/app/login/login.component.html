@@ -28,18 +28,24 @@
 
       <div class="form-group">
         <label for="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          formControlName="password"
-          placeholder="••••••••"
-        />
-        @if (
-          loginForm.get("password")?.touched &&
-          loginForm.get("password")?.invalid
-        ) {
-          <small class="error">Password must be at least 6 characters</small>
-        }
+        <div class="password-wrapper">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="••••••••"
+          />
+          <!-- type="button" critical: without it, eye submits the form -->
+          <button
+            type="button"
+            class="eye-btn"
+            (click)="showPassword = !showPassword"
+            aria-label="Toggle password visibility"
+          >
+            {{ showPassword ? "🙈" : "👁️" }}
+          </button>
+        </div>
+        <small class="error">Password is required</small>
       </div>
 
       <div class="row">
