@@ -33,7 +33,7 @@ export class RegistrationComponent {
         Validators.pattern('^[a-zA-Z0-9_]+$'),
       ],
     ],
-    password: ['', [Validators.required, Validators.minLength(6)]],
+    password: ['', [Validators.required, Validators.minLength(8)]], // i changed the password length from 6 to 8
   });
 
   // Handle form submission
