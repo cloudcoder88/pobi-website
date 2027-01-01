@@ -9,7 +9,7 @@ export class ApiService {
   private http = inject(HttpClient);
 
   // Backend base URL. CHECK YOUR TERMINAL: if it says port 3000, change 5000 to 3000.
-  private baseUrl = 'http://localhost:5050/api';
+  private baseUrl = 'http://localhost:5050/api'; //changed it from 5000 to 5050
 
   // POST /api/auth/register -> matches router.post("/register") in auth.js
   register(data: any): Observable<any> {

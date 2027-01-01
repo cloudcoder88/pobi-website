@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common'; //imported some core dependencies like common module for smooth form handling
+import { ApiService } from '../services/api.service';
 
 @Component({
   selector: 'app-registration',
@@ -14,6 +15,7 @@ export class RegistrationComponent {
   // Inject Angular services using the modern inject() function
   private fb = inject(FormBuilder);
   private router = inject(Router);
+  private api = inject(ApiService); // i injected the API service
 
   isLoading = false;
   errorMessage = '';
