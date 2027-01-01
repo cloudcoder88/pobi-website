@@ -41,8 +41,11 @@
 .form-group { margin-bottom: 16px; }
 .form-group label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 7px; }
 
+/* Email + password same big field.
+   Password matched by .password-wrapper, NOT [type="password"],
+   because eye toggle changes type to "text" and styling must survive */
 .form-group input[type="email"],
-.form-group input[type="password"] {
+.password-wrapper input {
   width: 100%;
   box-sizing: border-box;
   padding: 13px 15px;
@@ -64,6 +67,26 @@
 
 /* Angular auto-adds these classes in Reactive Forms */
 .form-group input.ng-invalid.ng-touched { border-color: #dc3545; }
+
+/* Wrapper anchors eye button inside password field */
+.password-wrapper {
+  position: relative;
+}
+/* Extra right padding so typed text never slides under eye */
+.password-wrapper input {
+  padding-right: 44px;
+}
+.eye-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%); /* centre eye vertically */
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+}
 
 .error { display: block; color: #dc3545; font-size: 13px; margin-top: 6px; }
 
@@ -105,25 +128,4 @@ button[type="submit"]:disabled { opacity: .45; cursor: not-allowed; }
   .login-wrapper { padding: 24px 14px; }
   .login-card { padding: 30px 20px; border-radius: 22px; }
   .login-card h2 { font-size: 27px; }
-}
-
-
-.password-wrapper {
-  position: relative;
-}
-.password-wrapper input {
-  width: 100%;
-  padding-right: 44px;
-  box-sizing: border-box;
-}
-.eye-btn {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 18px;
-  padding: 4px;
 }
