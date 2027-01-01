@@ -47,13 +47,17 @@ export class RegistrationComponent {
     this.isLoading = true;
     this.errorMessage = '';
 
-    // Simulate an API registration request (Replace with your AuthService call)
-    setTimeout(() => {
-      console.log('Registration Payload:', this.registerForm.value);
-      this.isLoading = false;
-
-      // Navigate to the login page after successful registration
-      this.router.navigate(['/login']);
-    }, 1000);
+    /* Real call to backend via ApiService. next = success, error = rejected. i replaced the fake API simulation with real backend call 
+  via api service  */
+    this.api.register(this.registerForm.value).subscribe({
+      next: () => {
+        this.isLoading = false;
+        this.router.navigate(['/login']);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.errorMessage = err.error?.message || 'Server error, try again';
+      },
+    });
   }
 }
