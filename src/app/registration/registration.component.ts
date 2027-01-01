@@ -19,6 +19,7 @@ export class RegistrationComponent {
 
   isLoading = false;
   errorMessage = '';
+  showPassword = false;
 
   // Initialize the registration form with Full Name, Email, Username, and Password
   registerForm = this.fb.group({

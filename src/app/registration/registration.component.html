@@ -63,12 +63,25 @@
       <!-- Password Field -->
       <div class="form-group">
         <label for="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          formControlName="password"
-          placeholder="••••••••"
-        />
+        <!-- Wrapper anchors eye button inside field, CSS position:relative -->
+        <div class="password-wrapper">
+          <!-- [type] switches password <-> text when showPassword flips -->
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="••••••••"
+          />
+          <!-- type="button" critical: without it, eye submits the form -->
+          <button
+            type="button"
+            class="eye-btn"
+            (click)="showPassword = !showPassword"
+            aria-label="Toggle password visibility"
+          >
+            {{ showPassword ? "🙈" : "👁️" }}
+          </button>
+        </div>
         @if (
           registerForm.get("password")?.touched &&
           registerForm.get("password")?.invalid
