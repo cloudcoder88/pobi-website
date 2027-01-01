@@ -45,7 +45,7 @@ export class ProductsComponent implements OnInit {
 
   // When page loads, fetch products from Node backend
   ngOnInit() {
-    this.http.get<any[]>('http://localhost:5000/api/products').subscribe({
+    this.http.get<any[]>('http://localhost:5050/api/products').subscribe({
       next: (data) => {
         this.products = data.map((p) => ({
           ...p,
